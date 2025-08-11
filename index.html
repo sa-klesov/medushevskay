@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Наталья Медушевская - Маркетолог, SMM-специалист</title>
+    <meta name="description" content="Наталья Медушевская - SMM-специалист и маркетолог. Помогаю beauty и e-commerce брендам расти в социальных сетях. Кейсы, услуги, консультации.">
+    <meta name="keywords" content="smm, маркетолог, инфлюенс маркетинг, наталья медушевская, продвижение в инстаграм, smm специалист">
+    
+    <meta property="og:title" content="Наталья Медушевская - Маркетолог, SMM-специалист">
+    <meta property="og:description" content="Помогаю beauty и e-commerce брендам расти в социальных сетях.">
+    <meta property="og:image" content="https://via.placeholder.com/400x400.png?text=Natasha+M."> 
+    <meta property="og:url" content="https://your-username.github.io/"> <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* --- Общие стили --- */
+        :root {
+            --primary-color: #1a1a1a;
+            --secondary-color: #f9f9f9;
+            --accent-color: #d81b60;
+            --text-color: #333;
+            --light-text-color: #fff;
+        }
+
+        body {
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1, h2, h3 {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.2em;
+            position: relative;
+        }
+        
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+
+        a:hover {
+            opacity: 0.8;
+        }
+
+        /* --- Шапка (Header) --- */
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 50px 20px;
+            background: #fff;
+        }
+
+        .header-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.8em;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            color: #666;
+            margin-top: 5px;
+            font-weight: 400;
+        }
+        
+        /* --- Навыки / Услуги --- */
+        .skills-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .skills-list li {
+            background-color: #fff;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .skills-list i {
+            color: var(--accent-color);
+        }
+
+        /* --- Портфолио / Кейсы --- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .portfolio-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .portfolio-item .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            padding: 15px;
+            font-weight: 600;
+            text-align: center;
+            transition: opacity 0.3s ease;
+        }
+
+        /* --- Стили для модального окна кейсов --- */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 8px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+        }
+        
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            color: #888;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+        
+        .case-study h3 {
+            color: var(--accent-color);
+            margin-top: 0;
+        }
+        .case-study h4 {
+            margin-bottom: 5px;
+        }
+        .case-study p {
+            margin-top: 0;
+        }
+
+
+        /* --- Контакты --- */
+        #contact {
+            background-color: var(--primary-color);
+            color: var(--light-text-color);
+            text-align: center;
+        }
+
+        #contact h2, #contact h2::after {
+            color: var(--light-text-color);
+            border-color: var(--accent-color);
+        }
+
+        .contact-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--light-text-color);
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-top: 20px;
+        }
+        
+        .contact-details {
+            margin-top: 30px;
+        }
+
+        .contact-details p {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+        .contact-details a {
+            color: var(--light-text-color);
+            font-weight: 600;
+        }
+        .contact-details i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <img src="https://via.placeholder.com/150" alt="Аватар Натальи Медушевской" class="header-avatar">
+        <h1>Наталья Медушевская</h1>
+        <p class="subtitle">Маркетолог | SMM-специалист | Influence Marketing</p>
+    </header>
+
+    <main class="container">
+
+        <section id="about">
+            <h2>Обо мне</h2>
+            <p style="text-align: center; max-width: 700px; margin: 0 auto; font-size: 1.1em;">
+                Привет! Я Наталья, и я помогаю брендам рассказывать свои истории в мире цифровых медиа. Моя страсть — превращать лайки и подписки в реальные бизнес-результаты. Я верю, что за каждым успешным проектом стоит не только стратегия, но и искренняя любовь к своему делу. Давайте создадим что-то выдающееся вместе!
+            </p>
+        </section>
+
+        <section id="skills">
+            <h2>Навыки и услуги</h2>
+            <ul class="skills-list">
+                <li><i class="fa-solid fa-bullhorn"></i>SMM-стратегия</li>
+                <li><i class="fa-solid fa-pen-to-square"></i>Контент-маркетинг</li>
+                <li><i class="fa-solid fa-users"></i>Influence Marketing</li>
+                <li><i class="fa-solid fa-bullseye"></i>Таргетированная реклама</li>
+                <li><i class="fa-solid fa-chart-line"></i>Аналитика и отчетность</li>
+                <li><i class="fa-solid fa-store"></i>E-commerce проекты</li>
+                <li><i class="fa-solid fa-gem"></i>Beauty-бренды</li>
+            </ul>
+        </section>
+
+        <section id="portfolio">
+            <h2>Кейсы и портфолио</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item" data-modal-target="#case1">
+                    <img src="https://via.placeholder.com/300x300.png?text=Кейс+1" alt="Продвижение beauty-бренда">
+                    <div class="caption">Продвижение beauty-бренда X</div>
+                </div>
+                <div class="portfolio-item" data-modal-target="#case2">
+                    <img src="https://via.placeholder.com/300x300.png?text=Кейс+2" alt="SMM для e-commerce магазина">
+                    <div class="caption">SMM для e-commerce магазина Y</div>
+                </div>
+                <div class="portfolio-item" data-modal-target="#case3">
+                    <img src="https://via.placeholder.com/300x300.png?text=Кейс+3" alt="Коллаборация с инфлюенсерами">
+                    <div class="caption">Коллаборация с инфлюенсерами</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer id="contact">
+        <div class="container">
+            <h2>Готовы к росту?</h2>
+            <p>Давайте обсудим, как я могу помочь вашему проекту достичь новых высот.</p>
+            
+            <div class="contact-details">
+                <p><i class="fa-solid fa-envelope"></i><a href="mailto:your.email@example.com">your.email@example.com</a></p>
+                <p><i class="fa-brands fa-telegram"></i><a href="https://t.me/your_username" target="_blank">@your_username</a></p>
+            </div>
+            
+            <a href="https://t.me/your_username" target="_blank" class="contact-button">Получить консультацию</a>
+        </div>
+    </footer>
+
+    <div class="modal" id="case1">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="case-study">
+                <h3>Продвижение beauty-бренда X</h3>
+                <h4>Задача:</h4>
+                <p>Увеличить узнаваемость нового продукта и привлечь целевую аудиторию в Instagram.</p>
+                <h4>Действия:</h4>
+                <p>1. Разработала контент-план с фокусом на видео (Reels).<br>2. Настроила таргетированную рекламу на аудиторию конкурентов.<br>3. Организовала коллаборации с 3 микро-инфлюенсерами.</p>
+                <h4>Результат:</h4>
+                <p>Охват +200,000 уникальных пользователей. +1500 целевых подписчиков за месяц. 50+ продаж напрямую по ссылкам из постов.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="case2">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="case-study">
+                <h3>SMM для e-commerce магазина Y</h3>
+                <h4>Задача:</h4>
+                <p>Повысить вовлеченность существующей аудитории и увеличить количество повторных покупок.</p>
+                <h4>Действия:</h4>
+                <p>1. Внедрила рубрику с отзывами и UGC-контентом.<br>2. Запустила еженедельные интерактивные Stories (опросы, викторины).<br>3. Создала email-рассылку для подписчиков с эксклюзивными предложениями.</p>
+                <h4>Результат:</h4>
+                <p>Engagement Rate вырос с 1.5% до 4%. Доля повторных покупок увеличилась на 25%.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="case3">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="case-study">
+                <h3>Коллаборация с инфлюенсерами</h3>
+                <h4>Задача:</h4>
+                <p>Обеспечить медийную поддержку запуска новой линейки одежды.</p>
+                <h4>Действия:</h4>
+                <p>1. Подобрала 5 релевантных fashion-блогеров.<br>2. Разработала креативные задания и разослала PR-боксы.<br>3. Отследила все публикации и проанализировала эффективность.</p>
+                <h4>Результат:</h4>
+                <p>Суммарный охват кампании - 1.5 млн. 2000+ переходов на сайт по промокодам от блогеров. Полный sold out одной из позиций за 3 дня.</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modalTriggers = document.querySelectorAll('[data-modal-target]');
+            
+            modalTriggers.forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const modal = document.querySelector(trigger.dataset.modalTarget);
+                    if (modal) {
+                        modal.classList.add('active');
+                    }
+                });
+            });
+
+            const closeButtons = document.querySelectorAll('.modal-close');
+            closeButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const modal = button.closest('.modal');
+                    modal.classList.remove('active');
+                });
+            });
+
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.classList.remove('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
